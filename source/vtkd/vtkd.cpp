@@ -340,7 +340,10 @@ namespace vtkd {
 
 	vtkIdType vtkUnstructuredGrid::FindPoint(double x, double y, double z) {
 		assert(grid != nullptr);
-		return grid->FindPoint(x, y, z);
+		// VTK 9.2+ name-hides the 3-arg base-class overload via vtkPointSet::FindPoint(double[3]);
+		// call through the array overload explicitly to avoid the ambiguity.
+		double xyz[3] = {x, y, z};
+		return grid->FindPoint(xyz);
 	}
 
 	vtkCellData* vtkUnstructuredGrid::GetCellData() {
