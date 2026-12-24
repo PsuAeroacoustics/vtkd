@@ -19,6 +19,14 @@
 
 namespace vtkd {
 
+	// Matches D's 64-bit long, including how it is mangled. C++ long is only
+	// 32 bits on Windows.
+#ifdef _WIN32
+	using d_long = long long;
+#else
+	using d_long = long;
+#endif
+
 	int VTK__FLOAT() {
 		return VTK_FLOAT;
 	}
@@ -60,10 +68,10 @@ namespace vtkd {
 	public:
 		::vtkPoints* points;
 		void Initialize();
-		bool Allocate(long size);
+		bool Allocate(d_long size);
 		vtkIdType InsertNextPoint(const double x, const double y, const double z);
-		void SetPoint(long id, const double x, const double y, const double z);
-		void InsertPoint(long id, const double x, const double y, const double z);
+		void SetPoint(d_long id, const double x, const double y, const double z);
+		void InsertPoint(d_long id, const double x, const double y, const double z);
 		::vtkPoints* GetPoints();
 		static vtkPoints* New();
 		static vtkPoints* New(int dataType);
@@ -79,7 +87,7 @@ namespace vtkd {
 		points->Initialize();
 	}
 
-	bool vtkPoints::Allocate(long size) {
+	bool vtkPoints::Allocate(d_long size) {
 		assert(points != nullptr);
 		return points->Allocate(size);
 	}
@@ -90,12 +98,12 @@ namespace vtkd {
 		return points->InsertNextPoint(xyz);
 	}
 
-	void vtkPoints::SetPoint(long id, const double x, const double y, const double z) {
+	void vtkPoints::SetPoint(d_long id, const double x, const double y, const double z) {
 		assert(points != nullptr);
 		points->SetPoint(id, x, y, z);
 	}
 	
-	void vtkPoints::InsertPoint(long id, const double x, const double y, const double z) {
+	void vtkPoints::InsertPoint(d_long id, const double x, const double y, const double z) {
 		assert(points != nullptr);
 		points->InsertPoint(id, x, y, z);
 	}
@@ -152,15 +160,15 @@ namespace vtkd {
 
 	public:
 		void SetNumberOfComponents(int num);
-		void SetNumberOfTuples(long num);
+		void SetNumberOfTuples(d_long num);
 		void SetName(const char* name);
-		void SetComponentName(long component, const char* name);
-		void InsertTuple1(long tupleIdx, double value);
-		void InsertTuple3(long tupleIdx, double val0, double val1, double val2);
+		void SetComponentName(d_long component, const char* name);
+		void InsertTuple1(d_long tupleIdx, double value);
+		void InsertTuple3(d_long tupleIdx, double val0, double val1, double val2);
 		void Delete();
 
-		void SetTuple1(long tupleIdx, double value);
-		void SetTuple3(long tupleIdx, double val0, double val1, double val2);
+		void SetTuple1(d_long tupleIdx, double value);
+		void SetTuple3(d_long tupleIdx, double val0, double val1, double val2);
 
 		static vtkDoubleArray* New();
 	};
@@ -173,7 +181,7 @@ namespace vtkd {
 		double_array->SetNumberOfComponents(num);
 	}
 
-	void vtkDoubleArray::SetNumberOfTuples(long num) {
+	void vtkDoubleArray::SetNumberOfTuples(d_long num) {
 		assert(double_array != nullptr);
 		double_array->SetNumberOfTuples(num);
 	}
@@ -183,28 +191,28 @@ namespace vtkd {
 		double_array->SetName(name);
 	}
 
-	void vtkDoubleArray::SetComponentName(long component, const char* name) {
+	void vtkDoubleArray::SetComponentName(d_long component, const char* name) {
 		assert(double_array != nullptr);
 		double_array->SetComponentName(component, name);
 	}
 
 
-	void vtkDoubleArray::InsertTuple1(long tupleIdx, double value) {
+	void vtkDoubleArray::InsertTuple1(d_long tupleIdx, double value) {
 		assert(double_array != nullptr);
 		double_array->InsertTuple1(tupleIdx, value);
 	}
 
-	void vtkDoubleArray::InsertTuple3(long tupleIdx, double val0, double val1, double val2) {
+	void vtkDoubleArray::InsertTuple3(d_long tupleIdx, double val0, double val1, double val2) {
 		assert(double_array != nullptr);
 		double_array->InsertTuple3(tupleIdx, val0, val1, val2);
 	}
 
-	void vtkDoubleArray::SetTuple1(long tupleIdx, double value) {
+	void vtkDoubleArray::SetTuple1(d_long tupleIdx, double value) {
 		assert(double_array != nullptr);
 		double_array->SetTuple1(tupleIdx, value);
 	}
 
-	void vtkDoubleArray::SetTuple3(long tupleIdx, double val0, double val1, double val2) {
+	void vtkDoubleArray::SetTuple3(d_long tupleIdx, double val0, double val1, double val2) {
 		assert(double_array != nullptr);
 		double_array->SetTuple3(tupleIdx, val0, val1, val2);
 	}
@@ -222,8 +230,8 @@ namespace vtkd {
 			data_array = ::vtkDataArray::CreateDataArray(dataType);
 		}
 
-		void InsertTuple1(long tupleIdx, double value);
-		void InsertTuple3(long tupleIdx, double val0, double val1, double val2);
+		void InsertTuple1(d_long tupleIdx, double value);
+		void InsertTuple3(d_long tupleIdx, double val0, double val1, double val2);
 		void Delete();
 
 		static vtkDataArray* CreateDataArray(int dataType);
@@ -233,12 +241,12 @@ namespace vtkd {
 		data_array->Delete();
 	}
 
-	void vtkDataArray::InsertTuple1(long tupleIdx, double value) {
+	void vtkDataArray::InsertTuple1(d_long tupleIdx, double value) {
 		assert(data_array != nullptr);
 		data_array->InsertTuple1(tupleIdx, value);
 	}
 
-	void vtkDataArray::InsertTuple3(long tupleIdx, double val0, double val1, double val2) {
+	void vtkDataArray::InsertTuple3(d_long tupleIdx, double val0, double val1, double val2) {
 		assert(data_array != nullptr);
 		data_array->InsertTuple3(tupleIdx, val0, val1, val2);
 	}
@@ -311,11 +319,11 @@ namespace vtkd {
 
 	public:
 		void SetPoints(vtkPoints* points);
-		long InsertNextCell(int type, long npts, long* ptIds);
+		d_long InsertNextCell(int type, d_long npts, d_long* ptIds);
 		vtkIdType FindPoint(double x, double y, double z);
 		vtkPointData* GetPointData();
 		vtkCellData* GetCellData();
-		void Allocate(long numCells);
+		void Allocate(d_long numCells);
 		void Delete();
 		static vtkUnstructuredGrid* New();
 	};
@@ -333,7 +341,7 @@ namespace vtkd {
 		grid->SetPoints(points->points);
 	}
 
-	long vtkUnstructuredGrid::InsertNextCell(int type, long npts, long* ptIds) {
+	d_long vtkUnstructuredGrid::InsertNextCell(int type, d_long npts, d_long* ptIds) {
 		assert(grid != nullptr);
 		return grid->InsertNextCell(type, static_cast<vtkIdType>(npts), reinterpret_cast<vtkIdType*>(ptIds));
 	}
@@ -360,7 +368,7 @@ namespace vtkd {
 		return new vtkPointData(pd);
 	}
 
-	void vtkUnstructuredGrid::Allocate(long numCells) {
+	void vtkUnstructuredGrid::Allocate(d_long numCells) {
 		assert(grid != nullptr);
 		grid->Allocate(numCells);
 	}
