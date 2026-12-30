@@ -4,9 +4,13 @@
 	"copyright": "Copyright © 2019, Robert F. Rau II (Pennsylvania State University)",
 	"authors": ["Robert F. Rau II"],
 	"targetType": "library",
-	"lflags": ["-L${VTKD_PACKAGE_DIR}/cmake/build", "-lvtk_shim", "-lstdc++"],
+	"lflags-posix": ["-L${VTKD_PACKAGE_DIR}/cmake/build", "-lvtk_shim", "-lstdc++"],
+	"lflags-windows": ["/LIBPATH:$VTKD_PACKAGE_DIR\\cmake\\build"],
+	"libs-windows": ["vtk_shim"],
+	"dflags-windows-ldc": ["-dllimport=defaultLibsOnly"],
 	"lflags-osx": ["-Wl,-rpath,${VTKD_PACKAGE_DIR}/cmake/build"],
-	"preBuildCommands": ["mkdir -p $VTKD_PACKAGE_DIR/cmake/build && cmake -S $VTKD_PACKAGE_DIR/cmake -B $VTKD_PACKAGE_DIR/cmake/build -DBUILD_TYPE=$BUILD_TYPE && cmake --build $VTKD_PACKAGE_DIR/cmake/build"],
+	"preBuildCommands-windows": ["\"$VTKD_PACKAGE_DIR\\cmake\\build_windows.bat\""],
+	"preBuildCommands-posix": ["mkdir -p $VTKD_PACKAGE_DIR/cmake/build && cmake -S $VTKD_PACKAGE_DIR/cmake -B $VTKD_PACKAGE_DIR/cmake/build -DBUILD_TYPE=$BUILD_TYPE && cmake --build $VTKD_PACKAGE_DIR/cmake/build"],
     "buildTypes": {
 		"debug": {
 			"buildOptions": ["debugMode", "debugInfo"],

@@ -1,7 +1,15 @@
 cmake_minimum_required(VERSION 3.14)
 
+# Lets CMAKE_MSVC_RUNTIME_LIBRARY select the C runtime.
+if(POLICY CMP0091)
+	cmake_policy(SET CMP0091 NEW)
+endif()
+
 # Project version
 project(vtk_shim)
+
+# D code and the VTK libraries both use the release C runtime DLL.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
 
 if(${BUILD_TYPE} STREQUAL "")
 	set(CMAKE_BUILD_TYPE "Debug")
@@ -32,6 +40,7 @@ set_target_properties(vtk_shim PROPERTIES
 	BUILD_WITH_INSTALL_RPATH TRUE
 	INSTALL_RPATH_USE_LINK_PATH TRUE
 	MACOSX_RPATH TRUE
+	WINDOWS_EXPORT_ALL_SYMBOLS TRUE
 )
 
 # Link against whichever VTK target names cmake found.
@@ -56,4 +65,6 @@ else()
 	target_include_directories(vtk_shim PRIVATE ${VTK_INCLUDE_DIRS})
 endif()
 
-target_compile_options(vtk_shim PRIVATE -fPIE -fPIC)
+if(NOT MSVC)
+	target_compile_options(vtk_shim PRIVATE -fPIE -fPIC)
+endif()

@@ -58,7 +58,7 @@ extern(C++, vtkd) {
 
 
 	extern(C++, class) struct vtkXMLStructuredGridWriter {
-		@nogc void SetFileName(const char* filename);
+		@nogc void SetFileName(const(char)* filename);
 		@nogc void SetInputData(vtkStructuredGrid* data);
 		@nogc int Write();
 		@nogc void Delete();
@@ -68,7 +68,7 @@ extern(C++, vtkd) {
 	
 	extern(C++, class) struct vtkXMLUnstructuredGridWriter {
 		@nogc void Delete();
-		@nogc void SetFileName(const char* filename);
+		@nogc void SetFileName(const(char)* filename);
 		@nogc void SetInputData(vtkUnstructuredGrid* data);
 		@nogc void SetInputData(int i, vtkUnstructuredGrid* data);
 		@nogc void SetDataModeToAscii();
@@ -78,7 +78,7 @@ extern(C++, vtkd) {
 	}
 
 	extern(C++, class) struct vtkXMLPUnstructuredGridWriter {
-		@nogc void SetFileName(const char* filename);
+		@nogc void SetFileName(const(char)* filename);
 		@nogc void SetInputData(vtkUnstructuredGrid* data);
 		@nogc int Write();
 		@nogc void SetNumberOfPieces(int num);
@@ -100,8 +100,8 @@ extern(C++, vtkd) {
 		@nogc void Delete();
 		@nogc void SetNumberOfComponents(int num);
 		@nogc void SetNumberOfTuples(vtkIdType num);
-		@nogc void SetName(const char* name);
-		@nogc void SetComponentName(long component, const char* name);
+		@nogc void SetName(const(char)* name);
+		@nogc void SetComponentName(long component, const(char)* name);
 		@nogc void InsertTuple1(vtkIdType tupleIdx, double value);
 		@nogc void InsertTuple3(vtkIdType tupleIdx, double val0, double val1, double val2);
 		@nogc void SetTuple1(vtkIdType tupleIdx, double value);
